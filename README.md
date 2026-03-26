@@ -902,6 +902,7 @@ Combination of two or more types. Often results in the Diamond Problem.
 |---|---|---|---|
 | Compile-time | Static / Early binding / **Ad-hoc** | Function overloading, Operator overloading | Compile time |
 | Runtime | Dynamic / Late binding | Virtual functions + Inheritance | Runtime |
+<img width="937" height="483" alt="image" src="https://github.com/user-attachments/assets/d365fa78-bd36-4828-931a-930f65ff1444" />
 
 > **Ad-hoc polymorphism** = another name for function overloading (same function, different behavior based on argument types).
 > **Parametric polymorphism** = templates (generic programming).
