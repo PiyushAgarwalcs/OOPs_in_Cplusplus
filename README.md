@@ -1,13 +1,16 @@
-# 📘 C++ Object-Oriented Programming — Complete Notes
+# C++ OOP — Complete Notes
+
 
 ---
 
 ## 1. What is OOP?
 
 **OOP (Object-Oriented Programming)** is a methodology or paradigm to design a program using **classes and objects**.
-It simplifies software development and maintenance by providing key concepts.
+It simplifies software development and maintenance. C++ = Objects + Classes.
 
-> C++ = **Objects + Classes**
+> **Simula** is the first OOP language. C++ supports both OOP and procedural programming.
+
+OOP uses a **bottom-up approach** (opposite of procedural which is top-down).
 
 ---
 
@@ -17,53 +20,41 @@ It simplifies software development and maintenance by providing key concepts.
 |---|---|---|
 | Focus | Objects | Functions / Procedures |
 | Approach | **Bottom-up** | **Top-down** |
-| Data | Secure (encapsulated inside class) | Shared globally — risk of misuse |
-| Reusability | High (via inheritance) | Low |
-| Real-world modeling | ✅ Yes | ❌ No |
-| Examples | C++, Java, Python | C, Pascal, Fortran |
+| Data | Secure — encapsulated inside class | Shared globally — risk of misuse |
+| Reusability | High (inheritance, composition) | Low |
+| Real-world modeling | Yes | No |
 | Division | Program divided into objects | Program divided into functions |
-| Access | Data hidden via access specifiers | No data hiding |
+| Data hiding | Yes (access specifiers) | No |
+| Examples | C++, Java, Python | C, Pascal, Fortran |
 
 ---
 
-## 3. Advantages of OOP
+## 3. Advantages of OOP & Why it is Popular
 
-1. **Modularity** — Break large problems into manageable, self-contained objects
-2. **Reusability** — Reuse existing code via inheritance and composition
-3. **Extensibility** — Easily add new features by extending existing classes
-4. **Maintainability** — Self-contained objects are easier to debug and update
-5. **Data Security** — Data is hidden inside classes using access specifiers
-6. **Scalability** — System can grow by adding new objects
-
----
-
-## 4. Why is OOP Popular?
-
-- Models **real-world entities** naturally (Dog, Car, BankAccount etc.)
-- Makes large codebases **manageable and organized**
-- Promotes **code reuse** — write once, use everywhere
-- **Encapsulation** prevents accidental data corruption
-- **Polymorphism** allows flexible, extensible design
-- Industry standard for most software systems
+1. **Modularity** — break large problems into manageable, self-contained objects
+2. **Reusability** — reuse code via inheritance and composition; reduces redundancy
+3. **Extensibility** — add new features easily by extending existing classes
+4. **Maintainability** — self-contained objects are easier to debug and update
+5. **Data Security** — data hidden inside classes using access specifiers
+6. **Scalability** — grow system by adding new objects
+7. **Models real world** — entities like Dog, Car, BankAccount map naturally to classes
 
 ---
 
-## 5. Main Features of OOP
+## 4. Main Features of OOP
 
-1. **Class & Object** — blueprint and instance
-2. **Encapsulation** — bundling data + methods
-3. **Abstraction** — hiding complexity
-4. **Inheritance** — reusing code via IS-A relationship
+1. **Class & Object** — blueprint + instance
+2. **Encapsulation** — bundle data + methods, hide internal state
+3. **Abstraction** — hide complexity, expose interface
+4. **Inheritance** — reuse via IS-A relationship
 5. **Polymorphism** — one interface, many forms
 
 ---
 
-## 6. Class & Object
+## 5. Class & Object
 
 ### Class
-- A **blueprint / template** from which objects are created
-- Contains fields (data) and methods (functions)
-- **Does not occupy memory** by itself
+A **blueprint / template** from which objects are created. Contains fields and methods. Does NOT occupy memory itself.
 
 ```cpp
 class Student {
@@ -74,23 +65,24 @@ public:
 ```
 
 ### Object
-- An **instance** of a class
-- Has **state** (data) and **behaviour** (functionality)
-- Created at **runtime** — occupies memory
+An **instance** of a class. Has **state** (data) and **behaviour** (functionality). Created at runtime — occupies memory.
 
 ```cpp
-// Stack allocation
+// Stack allocation — use dot operator, auto cleanup
 Student s1;
 s1.id = 101;
 s1.name = "Alice";
 
-// Heap allocation
+// Heap allocation — use arrow operator, manual delete
 Student *s2 = new Student;
 s2->id = 102;
 s2->name = "Bob";
+(*s2).id = 102;   // same as s2->id — dereference then dot
 ```
 
-### Full Example
+> **Size of empty class = 1 byte** — to ensure each object gets a unique memory address.
+
+### Full Class Example
 
 ```cpp
 #include <iostream>
@@ -129,45 +121,45 @@ int main() {
 }
 ```
 
-> **Size of an empty class = 1 byte** (to give each object a unique address)
-
 ---
 
-## 7. Access Specifiers
+## 6. Access Specifiers
 
-Control **who can access** members of a class.
+Control **who can access** members. Three types in C++ (Java has 4).
+
+| Specifier | Accessible From | Default |
+|---|---|---|
+| `public` | Anywhere — inside, outside, derived | — |
+| `private` | Only inside the class | **Yes (in class)** |
+| `protected` | Inside class + derived classes | — |
 
 ```cpp
 class Student {
 private:
-    int id;          // hidden from outside world
-
+    int id;           // only accessible inside class
+protected:
+    int grade;        // accessible in derived classes, NOT in main()
 public:
-    string name;     // accessible from anywhere
+    string name;      // accessible anywhere
 
     void insert(int i, string n) {
-        id = i;      // private member accessible INSIDE class
+        id = i;       // private is accessible inside own class
         name = n;
     }
 };
 ```
 
-| Specifier | Accessible From | Default |
-|---|---|---|
-| `public` | Everywhere | — |
-| `private` | Only inside class | **Yes (in class)** |
-| `protected` | Inside class + derived classes | — |
-
-> **Key Rules:**
-> - `private` cannot be inherited (available but not accessible)
-> - `protected` can't be used in `main()` but CAN be used in inherited classes
-> - **Struct default = public | Class default = private**
+### Critical Rules
+- `private` — inherited but **NOT accessible** in derived class
+- `protected` — accessible in derived class but **NOT in `main()`**
+- Default for `class` = **private** | Default for `struct` = **public**
+- In Java, there is a 4th: **default (package-private)** — accessible within same package
 
 ---
 
-## 8. Getters & Setters
+## 7. Getters & Setters
 
-Since data is `private`, use getter (read) and setter (write) methods for controlled access.
+Since private data cannot be accessed directly, provide controlled access via getter (read) and setter (write).
 
 ```cpp
 class Student {
@@ -176,7 +168,8 @@ private:
 
 public:
     void setAge(int a) {
-        if (a > 0) age = a;    // validation possible in setter
+        if (a > 0 && a < 150)   // validation in setter
+            age = a;
     }
 
     int getAge() {
@@ -187,47 +180,126 @@ public:
 int main() {
     Student s;
     s.setAge(20);
-    cout << "Age: " << s.getAge() << endl;
+    cout << s.getAge() << endl;   // 20
     return 0;
 }
 ```
 
+**Why use them?** Control access, add validation, maintain encapsulation, allow read-only or write-only fields.
+
 ---
 
-## 9. Object Creation — Stack vs Heap
+## 8. Object Creation — Stack vs Heap
 
 ```cpp
 class Hero {
 public:
     int level;
+    string name;
 };
 
 int main() {
-    // Stack allocation — auto cleanup, use dot operator
+    // Stack — auto cleanup, dot operator, values are garbage if not set
     Hero a;
     a.level = 5;
 
-    // Heap allocation — manual delete, use arrow operator
+    // Heap — manual delete, arrow operator, values default to 0 with new
     Hero *b = new Hero();
     b->level = 10;
+    b->name = "Warrior";
 
-    (*b).level = 15;   // same as b->level — dereference then dot
+    cout << b->level << endl;
+    cout << (*b).name << endl;   // dereference + dot = same as arrow
 
-    delete b;          // must free heap memory!
+    delete b;   // must free heap memory — else MEMORY LEAK!
     return 0;
 }
 ```
 
 | | Stack | Heap |
 |---|---|---|
-| Operator | `.` (dot) | `->` (arrow) |
-| Memory cleanup | Automatic | Manual (`delete`) |
-| Default values | Garbage | 0 (initialized with `new`) |
+| Operator | `.` dot | `->` arrow |
+| Memory cleanup | **Automatic** (out of scope) | **Manual** (`delete`) |
+| Default values | Garbage | 0 (when using `new`) |
 | Speed | Faster | Slightly slower |
 
 ---
 
-## 10. Constructors
+## 9. new vs malloc
+
+| Feature | `new` | `malloc` |
+|---|---|---|
+| Type | **Operator** (C++ only) | **Function** (C and C++) |
+| Calls constructor? | **YES** | **NO** |
+| Returns | Correctly typed pointer | `void*` — must typecast |
+| On failure | Throws `std::bad_alloc` | Returns `NULL` |
+| Counterpart | `delete` (calls destructor) | `free()` (NO destructor) |
+
+```cpp
+class Box {
+public:
+    int size;
+    Box() {
+        size = 0;
+        cout << "Constructor called!" << endl;
+    }
+};
+
+int main() {
+    Box *b1 = new Box();                        // constructor IS called
+    Box *b2 = (Box*) malloc(sizeof(Box));       // constructor NOT called!
+
+    delete b1;   // destructor called
+    free(b2);    // destructor NOT called
+    return 0;
+}
+```
+
+---
+
+## 10. delete vs delete[]
+
+```cpp
+class Box {
+public:
+    Box()  { cout << "Constructor" << endl; }
+    ~Box() { cout << "Destructor" << endl; }
+};
+
+int main() {
+    // Single object
+    Box *b = new Box();
+    delete b;          // correct: calls 1 destructor
+
+    // Array of objects
+    Box *arr = new Box[5];    // 5 constructors called
+    delete[] arr;             // correct: 5 destructors called
+
+    // WRONG: delete (not delete[]) on array = UNDEFINED BEHAVIOUR
+    // delete arr2;           // only 1 destructor, rest are leaked!
+    return 0;
+}
+```
+
+> **Rule:** Always match `new` with `delete`, and `new[]` with `delete[]`.
+
+### Deleting NULL/nullptr — Safe
+```cpp
+int *ptr = NULL;
+delete ptr;    // completely safe — deleting null is a no-op in C++
+```
+
+### Double Delete — Undefined Behaviour
+```cpp
+int *ptr = new int(5);
+delete ptr;    // OK
+delete ptr;    // UNDEFINED BEHAVIOUR: may crash or corrupt heap!
+ptr = nullptr; // Fix: always set to nullptr after delete
+```
+
+---
+
+## 11. Constructors
 
 A **constructor** is a special method that:
 - Is **automatically invoked** when object is created
@@ -235,9 +307,9 @@ A **constructor** is a special method that:
 - Has **no return type**
 - Initializes data members
 
-By default you get: **1. Default Constructor 2. Copy Constructor 3. Destructor**
+By default you get free: **1. Default Constructor  2. Copy Constructor  3. Destructor**
 
-### Default Constructor
+### Default Constructor (No Parameters)
 
 ```cpp
 class Student {
@@ -246,12 +318,14 @@ public:
     string name;
 
     Student() {
-        cout << "Constructor called" << endl;
+        id = 0;
+        name = "Unknown";
+        cout << "Default Constructor called" << endl;
     }
 };
 
 int main() {
-    Student s1;    // default constructor called automatically
+    Student s1;    // default constructor auto-called
     return 0;
 }
 ```
@@ -293,6 +367,11 @@ public:
         name = n;
     }
 
+    Student(Student &obj) {         // copy constructor — MUST be by reference
+        id = obj.id;                // if by value: copy calls copy = infinite recursion!
+        name = obj.name;
+    }
+
     void display() {
         cout << id << " " << name << endl;
     }
@@ -302,69 +381,91 @@ int main() {
     Student s1(101, "Alice");
     s1.display();
 
-    Student s2(s1);    // default copy constructor
+    Student s2(s1);    // copy constructor called
     s2.display();
 
     return 0;
 }
 ```
 
-**When is copy constructor called?**
-1. Object initialized with another existing object of same class: `Student s2(s1)`
+**Copy constructor is called when:**
+1. `Student s2(s1)` — object initialized from another object of same class
 2. Object passed **by value** as argument to a function
 3. Function **returns** object of same class by value
 
----
+**Can copy constructor be private?** YES — prevents copying of objects.
 
-## 11. Shallow Copy vs Deep Copy
-
-| | Shallow Copy | Deep Copy |
-|---|---|---|
-| What is copied | Address of pointer | Actual data at that address |
-| Independence | Both objects share memory | Fully independent |
-| Risk | Dangling pointer issue | Safe |
-| Provided by | Default copy constructor | Must write manually |
+### Default Arguments in Constructor
 
 ```cpp
-// Shallow Copy — both point to SAME array (DANGEROUS)
-class Marks {
+class Student {
 public:
-    int *ptr;
+    string name;
+    int age;
 
-    Marks(int val) {
-        ptr = new int;
-        *ptr = val;
+    Student(string n = "Unknown", int a = 18) {   // default values
+        name = n;
+        age = a;
     }
-
-    // Default copy constructor does: ptr = obj.ptr  (copies address only!)
 };
 
-// Deep Copy — each gets its OWN memory (SAFE)
-class Marks {
-public:
-    int *ptr;
-
-    Marks(int val) {
-        ptr = new int;
-        *ptr = val;
-    }
-
-    Marks(Marks &obj) {    // custom copy constructor
-        ptr = new int;     // new memory allocated
-        *ptr = *obj.ptr;   // copy the actual VALUE
-    }
-};
+int main() {
+    Student s1;                // "Unknown", 18
+    Student s2("Alice", 21);   // "Alice", 21
+    return 0;
+}
 ```
 
 ---
 
-## 12. this Keyword
+## 12. Shallow Copy vs Deep Copy
 
-`this` is a pointer that points to the **current object**. Available in all non-static member functions.
+| | Shallow Copy | Deep Copy |
+|---|---|---|
+| Copies | Address of pointer | Actual data at that address |
+| Both objects | Share same memory | Fully independent copies |
+| Risk | Dangling pointer — if one deletes, other crashes | Safe |
+| Provides | Default copy constructor | Must write manually |
 
-**Use cases:**
-- Resolve naming ambiguity between parameter and member variable
-- Return current object (method chaining)
+```cpp
+class Marks {
+public:
+    int *ptr;
+
+    Marks(int val) {
+        ptr = new int;
+        *ptr = val;
+    }
+
+    // SHALLOW copy (default) — copies the pointer address
+    // Marks(Marks &obj) { ptr = obj.ptr; }  <- DANGEROUS: both share same int!
+
+    // DEEP copy — allocates new memory, copies the value
+    Marks(Marks &obj) {
+        ptr = new int;      // new independent memory
+        *ptr = *obj.ptr;    // copy the actual value, not the address
+    }
+
+    ~Marks() {
+        delete ptr;
+    }
+};
+
+int main() {
+    Marks m1(95);
+    Marks m2(m1);        // deep copy constructor
+    *m2.ptr = 80;        // changes m2 only — m1 is unaffected
+    cout << *m1.ptr;     // 95 — original safe
+    cout << *m2.ptr;     // 80
+    return 0;
+}
+```
+
+---
+
+## 13. this Keyword
+
+`this` is a **pointer to the current object**. Available in all non-static member functions.
 
 ```cpp
 class Student {
@@ -373,75 +474,147 @@ public:
     string name;
 
     Student(int id, string name) {
-        this->id = id;       // this->id = member, id = parameter
-        this->name = name;
+        this->id = id;       // this->id = member variable, id = parameter
+        this->name = name;   // resolves naming ambiguity
+    }
+
+    Student& setId(int id) {
+        this->id = id;
+        return *this;        // return current object (for method chaining)
     }
 
     void display() {
-        cout << this->id << " " << this->name << endl;
+        cout << id << " " << name << endl;
     }
 };
 
 int main() {
     Student s(101, "Alice");
-    s.display();
+    s.setId(202).display();   // method chaining via this
     return 0;
 }
 ```
 
+**3 uses of `this`:**
+1. Resolve ambiguity between member variable and parameter (same name)
+2. Return current object — enables method chaining (`return *this`)
+3. Pass current object as argument to another method
+
+> `this` is **NOT available in static functions** — they have no associated object.
+
 ---
 
-## 13. Destructor
+## 14. Destructors
 
-A **destructor** works opposite to constructor — it destroys objects when they go out of scope.
+A **destructor** destroys objects and frees resources. Opposite of constructor.
 
-- Same name as class but **prefixed with `~`**
-- Called **automatically** (stack) or via `delete` (heap)
+- Same name as class, **prefixed with `~`**
 - **No parameters, no return type**
-- **Cannot be overloaded** — only ONE destructor per class
+- Called **automatically** (stack) or via `delete` (heap)
+- **Cannot be overloaded** — only ONE destructor per class (unlike constructor)
+- **CAN be `virtual`** | CANNOT be `const`, `volatile`, or `static`
 
 ```cpp
 class Student {
 public:
-    Student() {
-        cout << "Constructor called" << endl;
+    int *data;
+
+    Student(int size) {
+        data = new int[size];
+        cout << "Constructor: memory allocated" << endl;
     }
 
     ~Student() {
-        cout << "Destructor called" << endl;
+        delete[] data;
+        cout << "Destructor: memory freed" << endl;
     }
 };
 
 int main() {
-    Student s1;               // stack — destructor auto-called at end of scope
-    Student *s2 = new Student;
-    delete s2;                // heap — must manually call delete
+    {
+        Student s1(10);       // constructor called
+    }                         // destructor auto-called here (out of scope)
+
+    Student *s2 = new Student(20);   // constructor called
+    delete s2;                       // destructor called here
+    // If you forget delete -> MEMORY LEAK!
+
     return 0;
 }
 ```
 
-**Output:**
-```
-Constructor called    (s1)
-Constructor called    (s2)
-Destructor called     (s2 — via delete)
-Destructor called     (s1 — auto at end of main)
+### Destructor Ordering in Inheritance
+
+- **Constructor**: Base → Derived (top-down)
+- **Destructor**: Derived → Base (bottom-up — reverse order)
+
+```cpp
+class Animal {
+public:
+    Animal()  { cout << "Animal Constructor" << endl; }
+    ~Animal() { cout << "Animal Destructor" << endl; }
+};
+
+class Dog : public Animal {
+public:
+    Dog()  { cout << "Dog Constructor" << endl; }
+    ~Dog() { cout << "Dog Destructor" << endl; }
+};
+
+int main() {
+    Dog d;
+}
+// Output:
+// Animal Constructor  <- base first
+// Dog Constructor     <- then derived
+// Dog Destructor      <- derived first on cleanup
+// Animal Destructor   <- base last
 ```
 
-> **Memory Leak:** If you forget `delete` on heap object, destructor is never called and memory is lost!
+### Virtual Destructor (Critical!)
+
+Without `virtual`, only base destructor is called when deleting via base pointer — **derived resources leak!**
+
+```cpp
+class Animal {
+public:
+    virtual ~Animal() {   // virtual destructor — ESSENTIAL for base classes
+        cout << "Animal Destructor" << endl;
+    }
+};
+
+class Dog : public Animal {
+    int *data;
+public:
+    Dog() { data = new int[100]; }
+    ~Dog() {
+        delete[] data;
+        cout << "Dog Destructor" << endl;
+    }
+};
+
+int main() {
+    Animal *ptr = new Dog();
+    delete ptr;
+    // Without virtual: ONLY Animal destructor called -> data leaked!
+    // With virtual:    Dog destructor first -> Animal destructor (correct!)
+    return 0;
+}
+```
+
+> **Rule:** If a class has virtual functions or is meant as a base class,
+> always make its destructor `virtual`.
 
 ---
+## 15. Encapsulation
 
-## 14. Encapsulation
-
-**Encapsulation** = bundling data and the methods that operate on it into a single unit (class). Used to hide internal state.
-
-Leads to **Data Hiding** — preventing unauthorized access.
+**Encapsulation** = bundling data and the methods that operate on it into one unit (class).
+Used to hide internal state — leads to **Data Hiding**.
 
 ```cpp
 class BankAccount {
 private:
-    double balance;           // hidden from outside
+    double balance;           // hidden — cannot be touched directly
 
 public:
     void deposit(double amount) {
@@ -453,9 +626,7 @@ public:
         else cout << "Insufficient funds!" << endl;
     }
 
-    double getBalance() {
-        return balance;       // controlled read access
-    }
+    double getBalance() { return balance; }   // read-only controlled access
 };
 
 int main() {
@@ -468,46 +639,49 @@ int main() {
 }
 ```
 
+**Why encapsulate?**
+- Protects data from unauthorized access or misuse
+- Allows validation inside setter
+- Developer can change internal implementation without affecting users
+
 ---
 
-## 15. Abstraction
+## 16. Abstraction
 
-**Abstraction** = hiding complex implementation, showing only essential features.
+**Abstraction** = hide complex implementation, show only essential features.
 
-> You drive a car using the steering and pedals — you don't need to know the engine internals.
+> You drive a car using pedals and steering — you do not need to understand the engine internals.
 
-### Difference: Abstraction vs Data Hiding
+### Abstraction vs Data Hiding
 
 | Abstraction | Data Hiding |
 |---|---|
 | Hides complex **implementation** | Hides **data** from outside access |
 | Achieved via abstract class / interface | Achieved via `private` / `protected` |
-| Hides **HOW** something works | Protects **WHAT** the data is |
-| Hides complexity from user | Keeps data safe from unauthorized access |
-| Developer can change internal implementation without affecting interface | Uses getter/setter for controlled access |
+| Hides HOW something works | Protects WHAT the data is |
+| Hides complexity from user | Keeps data safe from misuse |
+| Developer changes internals without updating interface | Uses getters/setters for controlled access |
 
-### Abstraction using Pure Virtual Function
+### Abstraction Using Abstract Class and Pure Virtual Function
 
 ```cpp
 #include <iostream>
 using namespace std;
 
-class Shape {                     // abstract class
+class Shape {                       // abstract class — hides HOW area is calculated
 public:
-    virtual void draw() = 0;      // pure virtual — must be overridden
+    virtual void draw() = 0;        // pure virtual — must override in derived
     virtual double area() = 0;
 
-    void describe() {
-        cout << "I am a shape" << endl;   // concrete method allowed
+    void describe() {               // concrete method allowed in abstract class
+        cout << "I am a shape" << endl;
     }
 };
 
 class Circle : public Shape {
     double radius;
 public:
-    Circle(double r) {
-        radius = r;
-    }
+    Circle(double r) { radius = r; }
 
     void draw() override {
         cout << "Drawing Circle" << endl;
@@ -521,10 +695,7 @@ public:
 class Rectangle : public Shape {
     double length, width;
 public:
-    Rectangle(double l, double w) {
-        length = l;
-        width = w;
-    }
+    Rectangle(double l, double w) { length = l; width = w; }
 
     void draw() override {
         cout << "Drawing Rectangle" << endl;
@@ -541,7 +712,6 @@ int main() {
 
     s1->draw();
     cout << "Circle area: " << s1->area() << endl;
-
     s2->draw();
     cout << "Rectangle area: " << s2->area() << endl;
 
@@ -551,79 +721,78 @@ int main() {
 
 ---
 
-## 16. Inheritance
+## 17. Inheritance
 
-**Inheritance** = process where a child class acquires properties of a parent class. Models an **IS-A** relationship.
+**Inheritance** = child class acquires properties of parent class. IS-A relationship. Promotes code reuse.
 
-| Term | Also Called |
+| Term | Also Known As |
 |---|---|
-| Base Class | Parent Class, Super Class |
-| Derived Class | Child Class, Sub Class |
-
-```cpp
-class Animal {
-public:
-    void eat() {
-        cout << "Eating..." << endl;
-    }
-
-    void breathe() {
-        cout << "Breathing..." << endl;
-    }
-};
-
-class Dog : public Animal {
-public:
-    void bark() {
-        cout << "Woof!" << endl;
-    }
-};
-
-int main() {
-    Dog d;
-    d.eat();       // inherited from Animal
-    d.breathe();   // inherited from Animal
-    d.bark();      // Dog's own method
-    return 0;
-}
-```
+| Base class | Parent class, Super class |
+| Derived class | Child class, Sub class |
 
 ### Available vs Accessible
 
-- **Available** — everything from base class is present in derived (including private)
-- **Accessible** — private members are NOT directly usable in derived class
-- Analogy: *"Father's bank balance is available to Son but not directly accessible."*
-
-### Key Rules
-- `private` members: inherited but **not accessible** in derived class
-- `protected` members: inherited and **accessible** in derived class, but NOT in `main()`
-- `public` members: fully accessible everywhere
+- **Available** — everything from base class exists in derived (including private members)
+- **Accessible** — private members exist but CANNOT be used directly in derived
+- Analogy: *"Father's bank balance is available to son, but son cannot access it directly."*
 
 ```cpp
 class Base {
 private:
-    int x;         // available in Derived but NOT accessible
-
+    int x;          // available in Derived but NOT accessible
 protected:
-    int y;         // accessible in Derived but NOT in main()
-
+    int y;          // accessible in Derived, NOT in main()
 public:
-    int z;         // accessible everywhere
+    int z;          // accessible everywhere
 };
 
 class Derived : public Base {
 public:
     void show() {
-        // cout << x;   // ERROR: private not accessible
-        cout << y;      // OK: protected accessible in derived
-        cout << z;      // OK: public accessible
+        // cout << x;   // ERROR: private from Base
+        cout << y;      // OK: protected
+        cout << z;      // OK: public
     }
 };
+
+int main() {
+    Derived d;
+    // cout << d.y;   // ERROR: protected not accessible in main()
+    cout << d.z;      // OK: public
+}
 ```
 
-### Types of Inheritance
+### Constructor Order in Inheritance
 
-#### 1. Single Inheritance
+Base class constructor runs **FIRST**, then derived class constructor.
+Destructor order is **reversed**: Derived first, then Base.
+
+```cpp
+class Animal {
+public:
+    Animal() { cout << "Animal Constructor" << endl; }
+    ~Animal() { cout << "Animal Destructor" << endl; }
+};
+
+class Dog : public Animal {
+public:
+    Dog() { cout << "Dog Constructor" << endl; }
+    ~Dog() { cout << "Dog Destructor" << endl; }
+};
+
+// Output when Dog d; is created and destroyed:
+// Animal Constructor -> Dog Constructor -> Dog Destructor -> Animal Destructor
+```
+
+### Mode of Inheritance (Access Control)
+
+| Base Member | public Inheritance | protected Inheritance | private Inheritance |
+|---|---|---|---|
+| `public` | `public` in derived | `protected` in derived | `private` in derived |
+| `protected` | `protected` in derived | `protected` in derived | `private` in derived |
+| `private` | Not accessible | Not accessible | Not accessible |
+
+### 1. Single Inheritance
 ```cpp
 class Animal {
 public:
@@ -634,9 +803,16 @@ class Dog : public Animal {
 public:
     void bark() { cout << "Woof!" << endl; }
 };
+
+int main() {
+    Dog d;
+    d.eat();    // inherited from Animal
+    d.bark();   // own method
+    return 0;
+}
 ```
 
-#### 2. Multilevel Inheritance
+### 2. Multilevel Inheritance
 ```cpp
 class Animal {
 public:
@@ -655,28 +831,28 @@ public:
 
 int main() {
     Puppy p;
-    p.eat();    // from Animal
+    p.eat();    // from Animal (2 levels up)
     p.bark();   // from Dog
     p.weep();   // own
     return 0;
 }
 ```
 
-#### 3. Multiple Inheritance
+### 3. Multiple Inheritance
 ```cpp
 class Mother {
 public:
-    void cook() { cout << "Mother cooking" << endl; }
+    void cook() { cout << "Cooking" << endl; }
 };
 
 class Father {
 public:
-    void earn() { cout << "Father earning" << endl; }
+    void earn() { cout << "Earning" << endl; }
 };
 
 class Child : public Mother, public Father {
 public:
-    void play() { cout << "Child playing" << endl; }
+    void play() { cout << "Playing" << endl; }
 };
 
 int main() {
@@ -688,7 +864,7 @@ int main() {
 }
 ```
 
-#### 4. Hierarchical Inheritance
+### 4. Hierarchical Inheritance
 ```cpp
 class Animal {
 public:
@@ -704,27 +880,33 @@ class Cat : public Animal {
 public:
     void meow() { cout << "Meow!" << endl; }
 };
+
+class Bird : public Animal {
+public:
+    void chirp() { cout << "Tweet!" << endl; }
+};
 ```
 
-#### 5. Hybrid Inheritance
-Combination of 2+ types. Often leads to Diamond Problem.
+### 5. Hybrid Inheritance
+Combination of two or more types. Often results in the Diamond Problem.
 
 ---
 
-## 17. Polymorphism
+## 18. Polymorphism
 
-**Polymorphism** = "many forms" — same interface, different behavior.
+**Polymorphism** = "many forms" — same interface, different behavior based on context.
 
-> "A person at the same time is a father, a husband, an employee — same person, different roles."
+> "A person is a father, a husband, an employee — same person, different roles."
 
-### Types
+| Type | Also Called | Mechanism | Resolved At |
+|---|---|---|---|
+| Compile-time | Static / Early binding / **Ad-hoc** | Function overloading, Operator overloading | Compile time |
+| Runtime | Dynamic / Late binding | Virtual functions + Inheritance | Runtime |
 
-| Type | Also Called | How |
-|---|---|---|
-| Compile-time | Static / Early Binding | Function overloading, Operator overloading |
-| Runtime | Dynamic / Late Binding | Virtual functions + Inheritance |
+> **Ad-hoc polymorphism** = another name for function overloading (same function, different behavior based on argument types).
+> **Parametric polymorphism** = templates (generic programming).
 
-### Function Overloading (Compile-time)
+### Function Overloading (Compile-time / Ad-hoc)
 
 ```cpp
 class Calculator {
@@ -733,20 +915,20 @@ public:
         return a + b;
     }
 
-    double add(double a, double b) {
+    double add(double a, double b) {   // same name, different param types
         return a + b;
     }
 
-    int add(int a, int b, int c) {
+    int add(int a, int b, int c) {     // same name, different param count
         return a + b + c;
     }
 };
 
 int main() {
     Calculator calc;
-    cout << calc.add(2, 3) << endl;         // 5
-    cout << calc.add(2.5, 3.5) << endl;     // 6.0
-    cout << calc.add(1, 2, 3) << endl;      // 6
+    cout << calc.add(2, 3) << endl;         // 5   — int version
+    cout << calc.add(2.5, 3.5) << endl;     // 6.0 — double version
+    cout << calc.add(1, 2, 3) << endl;      // 6   — three-param version
     return 0;
 }
 ```
@@ -767,17 +949,17 @@ public:
 
 int main() {
     Distance d1, d2, d3;
-    d1.meters = 10;
-    d2.meters = 20;
-    d3 = d1 + d2;    // calls operator+
-    cout << d3.meters << endl;   // 30
+    d1.meters = 100;
+    d2.meters = 250;
+    d3 = d1 + d2;   // calls operator+
+    cout << d3.meters << endl;   // 350
     return 0;
 }
 ```
 
 ### Function Overriding (Runtime Polymorphism)
 
-Redefining base class function in derived class with **same signature**.
+Redefining a base class function in derived class with the **exact same signature**.
 
 ```cpp
 class Animal {
@@ -805,79 +987,54 @@ int main() {
     Animal *a1 = new Dog();
     Animal *a2 = new Cat();
 
-    a1->sound();   // "Woof!"  — calls Dog's version
-    a2->sound();   // "Meow!" — calls Cat's version
-    // Without virtual → both would call Animal::sound()!
+    a1->sound();   // "Woof!"  — calls Dog version
+    a2->sound();   // "Meow!" — calls Cat version
+    // Without virtual -> both would call Animal::sound()!
 
     return 0;
 }
 ```
 
-### Accessing Base Class Function from Derived
+### Accessing Base Class from Derived (Scope Resolution)
 
 ```cpp
 class Base {
 public:
-    void print() {
-        cout << "Base print()" << endl;
-    }
+    void print() { cout << "Base print()" << endl; }
 };
 
 class Derived : public Base {
 public:
-    void print() {
-        cout << "Derived print()" << endl;
-    }
+    void print() { cout << "Derived print()" << endl; }
 };
 
 int main() {
     Derived d1, d2;
-    d1.print();            // "Derived print()"
-    d2.Base::print();      // "Base print()" — scope resolution
+    d1.print();           // "Derived print()"
+    d2.Base::print();     // "Base print()" — scope resolution forces base call
     return 0;
 }
 ```
 
 ---
 
-## 18. Virtual Functions
+## 19. Virtual Functions
 
-A **virtual function** is a member function in the base class you expect to redefine in derived classes.
+A **virtual function** in the base class is redefined in derived classes.
+Declared with `virtual` keyword — enables **dynamic/late binding** via vtable.
 
-- Declared using `virtual` keyword
-- Tells compiler to perform **dynamic linkage / late binding**
-- Resolved at runtime based on actual object type (not pointer type)
-
-```cpp
-class Animal {
-public:
-    virtual void sound() {
-        cout << "Animal sound" << endl;
-    }
-};
-
-class Dog : public Animal {
-public:
-    void sound() override {
-        cout << "Woof!" << endl;
-    }
-};
-
-int main() {
-    Animal *ptr = new Dog();
-    ptr->sound();    // "Woof!" — late binding (correct!)
-    // Without virtual → "Animal sound" (early binding — wrong!)
-    return 0;
-}
-```
+### How vtable & vptr Work
+- Compiler creates a **vtable** for each class with virtual functions
+- Each object gets a hidden **vptr** pointing to its class vtable
+- At runtime: vptr is used to look up correct function — this is late binding
 
 ### 3 Critical Scenarios
 
-**Scenario 1 — Pure virtual (correct runtime dispatch)**
+**Scenario 1 — Pure virtual (always correct)**
 ```cpp
 class Hero {
 public:
-    virtual void fight() = 0;     // pure virtual
+    virtual void fight() = 0;   // pure virtual — no body
 };
 
 class Player : public Hero {
@@ -889,91 +1046,104 @@ public:
 
 int main() {
     Hero *obj = new Player();
-    obj->fight();    // Output: "Player is fighting!"
+    obj->fight();   // "Player is fighting!" (correct!)
     return 0;
 }
 ```
 
-**Scenario 2 — No virtual (base always called — WRONG!)**
+**Scenario 2 — No virtual (base always called — WRONG)**
 ```cpp
 class Hero {
 public:
-    void fight() {                // NOT virtual
-        cout << "Hero is fighting!" << endl;
+    void fight() {              // NOT virtual
+        cout << "Hero fighting!" << endl;
     }
 };
 
 class Player : public Hero {
 public:
     void fight() {
-        cout << "Player is fighting!" << endl;
+        cout << "Player fighting!" << endl;
     }
 };
 
 int main() {
     Hero *obj = new Player();
-    obj->fight();    // Output: "Hero is fighting!" — base called even though obj is Player
+    obj->fight();   // "Hero fighting!" -- base called even though obj is Player!
     return 0;
 }
 ```
 
-**Scenario 3 — Virtual with body (correct)**
+**Scenario 3 — Virtual with body (correct late binding)**
 ```cpp
 class Hero {
 public:
-    virtual void fight() {        // virtual (has body)
-        cout << "Hero is fighting!" << endl;
+    virtual void fight() {      // virtual with body
+        cout << "Hero fighting!" << endl;
     }
 };
 
 class Player : public Hero {
 public:
     void fight() override {
-        cout << "Player is fighting!" << endl;
+        cout << "Player fighting!" << endl;
     }
 };
 
 int main() {
     Hero *obj = new Player();
-    obj->fight();    // Output: "Player is fighting!" — correct!
+    obj->fight();   // "Player fighting!" (correct!)
     return 0;
 }
 ```
 
+### Rules for Virtual Functions
+- Cannot be `static`
+- Can be `friend` of another class
+- Must have same signature in base and derived
+- CAN have **virtual destructor** | CANNOT have virtual constructor
+- Slower than normal functions (vtable lookup overhead)
+
+### Early vs Late Binding
+
+| | Early (Static) Binding | Late (Dynamic) Binding |
+|---|---|---|
+| Resolved at | Compile time | Runtime |
+| Used for | Normal functions, overloading | Virtual functions |
+| Speed | Faster | Slightly slower (vtable) |
+| Also called | Compile-time polymorphism | Runtime polymorphism |
+
 ---
 
-## 19. Pure Virtual Function & Abstract Class
+## 20. Abstract Class & Pure Virtual Function
 
 ### Pure Virtual Function
-
-A function with **no definition** — forces derived classes to implement it.
-
+Function with **no definition** — forces derived class to implement it.
 ```cpp
-virtual void display() = 0;    // pure virtual — no body!
+virtual void display() = 0;   // pure virtual — no body!
 ```
 
 ### Abstract Class
-
 A class with **at least one pure virtual function**.
 
-- ❌ **Cannot create object** of abstract class directly
-- ✅ **Can create pointer/reference** of abstract class
-- ✅ **Can have concrete (non-virtual) functions**
-- Derived class MUST override all pure virtual functions, else it also becomes abstract
+- **CANNOT create object** of abstract class directly
+- **CAN create pointer/reference** of abstract class
+- **CAN** have concrete (non-virtual) functions and constructors
+- Derived class **MUST override** all pure virtual functions — else it also becomes abstract
 
 ```cpp
-class Animal {                   // abstract class
+class Animal {                    // abstract class
 public:
-    virtual void sound() = 0;    // pure virtual — no body!
+    virtual void sound() = 0;    // pure virtual
 
-    void breathe() {
-        cout << "Breathing..." << endl;    // concrete method — OK
+    void breathe() {             // concrete method — allowed in abstract class
+        cout << "Breathing..." << endl;
     }
 };
 
 class Dog : public Animal {
 public:
-    void sound() override {
+    void sound() override {      // must override, else Dog is also abstract
         cout << "Woof!" << endl;
     }
 };
@@ -986,22 +1156,21 @@ public:
 };
 
 int main() {
-    // Animal a;                  // ERROR: cannot instantiate abstract class!
-    Animal *ptr1 = new Dog();    // OK: pointer of abstract class
+    // Animal a;                 // ERROR: cannot instantiate abstract class
+    Animal *ptr1 = new Dog();   // OK: pointer of abstract class IS allowed
     Animal *ptr2 = new Cat();
 
-    ptr1->sound();   // Woof!
-    ptr2->sound();   // Meow!
-    ptr1->breathe(); // Breathing...
+    ptr1->sound();    // Woof!
+    ptr2->sound();    // Meow!
+    ptr1->breathe();  // Breathing...
 
     return 0;
 }
 ```
 
-> **Why can't we make object of abstract class?**
-> Because it has a pure virtual function with no body — the object would be incomplete. How would the compiler call a function that has no implementation?
-
-> **Answer:** Abstract class → **0 direct instances**. Only pointer/reference allowed.
+> **Why can't we create object of abstract class?**
+> It has a pure virtual function with no body. The object would be incomplete —
+> the compiler can't call a function that doesn't exist. 0 direct instances allowed.
 
 ### Interface vs Abstract Class
 
@@ -1010,93 +1179,196 @@ int main() {
 | Pure virtual functions | At least one | ALL functions |
 | Concrete methods | Allowed | Not allowed |
 | Data members | Allowed | Not allowed |
-| Use | Partial abstraction + shared code | Full abstraction (contract only) |
+| Use case | Partial abstraction + shared code | Full abstraction (contract) |
+
+```cpp
+// Abstract Class (partial abstraction)
+class Vehicle {
+public:
+    virtual void move() = 0;           // pure virtual — must override
+    void refuel() { cout << "Refuelling..." << endl; }  // shared concrete method
+};
+
+// Interface (C++ convention — full abstraction)
+class IDrivable {
+public:
+    virtual void accelerate() = 0;
+    virtual void brake() = 0;
+    virtual void steer() = 0;
+    // no data members, no concrete methods
+};
+```
 
 ---
 
-## 20. Friend Function
+## 21. Diamond Problem & Virtual Inheritance
 
-A **friend function** is a normal function (NOT a member of the class) that is allowed to access `private` and `protected` members.
+```
+    A
+   / \
+  B   C     B and C both inherit from A
+   \ /
+    D       D gets TWO copies of A -> ambiguity!
+```
+
+```cpp
+class A {
+public:
+    void show() { cout << "A show()" << endl; }
+};
+
+class B : public A { };
+class C : public A { };
+class D : public B, public C { };
+
+int main() {
+    D obj;
+    // obj.show();       // ERROR: ambiguous! Which A::show?
+    obj.B::show();       // OK: explicitly call B's copy
+    obj.C::show();       // OK: explicitly call C's copy
+    return 0;
+}
+```
+
+### Solution: Virtual Inheritance
+```cpp
+class A {
+public:
+    void show() { cout << "A show()" << endl; }
+};
+
+class B : virtual public A { };   // virtual = share one copy of A
+class C : virtual public A { };   // virtual
+class D : public B, public C { };
+
+int main() {
+    D obj;
+    obj.show();    // OK: only ONE copy of A now
+    return 0;
+}
+```
+
+### Why Java Doesn't Have This Problem
+
+Java **does not support multiple class inheritance**. A class can extend only ONE class.
+Java uses **interfaces** for multiple inheritance of behavior:
+
+```java
+// Java
+interface Flyable  { void fly(); }
+interface Swimmable { void swim(); }
+
+class Duck implements Flyable, Swimmable {
+    public void fly()  { System.out.println("Flying!"); }
+    public void swim() { System.out.println("Swimming!"); }
+}
+```
+
+> **Multiple inheritance of classes not supported in Java** -> use interfaces instead.
+
+---
+
+## 22. Pointers in Inheritance (Upcasting & Downcasting)
+
+```cpp
+class A { };
+class B : public A { };
+class C : public B { };
+```
+
+| Expression | Valid? | Rule |
+|---|---|---|
+| `A *p = new A()` | Yes | Base to base |
+| `A *p = new B()` | Yes | **Upcasting** — always safe |
+| `A *p = new C()` | Yes | C IS-A B IS-A A |
+| `B *p = new C()` | Yes | Upcasting |
+| `B *p = new A()` | **No** | Downcasting — not allowed directly |
+| `C *p = new A()` | **No** | Not allowed |
+
+- **Upcasting** (derived to base pointer): always safe, implicit
+- **Downcasting** (base to derived pointer): requires explicit cast, unsafe
+- Base class pointer **can** point to derived object — used to achieve polymorphism
+
+---
+
+## 23. Friend Function & Friend Class
+
+A **friend function** is NOT a member of the class but is allowed to access `private` and `protected` members.
 
 ```cpp
 class Box {
 private:
     int length;
+    int width;
 
 public:
-    Box(int l) {
+    Box(int l, int w) {
         length = l;
+        width = w;
     }
 
-    friend void printLength(Box b);    // declare inside class
+    friend int area(Box b);   // declare inside class
 };
 
-void printLength(Box b) {              // define outside — NOT a member
-    cout << "Length: " << b.length << endl;   // can access private!
+int area(Box b) {             // define OUTSIDE — no Box:: prefix
+    return b.length * b.width;   // access private members!
 }
 
 int main() {
-    Box box(10);
-    printLength(box);    // Output: Length: 10
+    Box box(5, 4);
+    cout << area(box) << endl;   // 20
     return 0;
 }
 ```
 
-### Key Rules of Friend Functions
-
-| Rule | Detail |
-|---|---|
-| NOT a member | Cannot be called with dot operator on object |
-| Access | Can access private + protected members |
-| Declaration | Inside class (public or private — no difference) |
-| Definition | Outside class, no `ClassName::` prefix |
-| Not inherited | If B is friend of A, B is NOT friend of A's derived class |
-| Not mutual | If A is friend of B, B is NOT automatically friend of A |
-| Not transitive | A friend of B, B friend of C → A NOT friend of C |
+### Friend Class
 
 ```cpp
-class Math {
+class Account {
 private:
-    int value;
+    double balance = 5000;
 
-public:
-    Math(int v) {
-        value = v;
-    }
-
-    friend int square(Math m);    // friend function
+    friend class Auditor;   // Auditor can access Account's private members
 };
 
-int square(Math m) {
-    return m.value * m.value;     // access private member
-}
+class Auditor {
+public:
+    void checkBalance(Account acc) {
+        cout << "Balance: " << acc.balance << endl;   // OK!
+    }
+};
 
 int main() {
-    Math m(5);
-    cout << square(m) << endl;    // Output: 25
+    Account acc;
+    Auditor aud;
+    aud.checkBalance(acc);    // Balance: 5000
     return 0;
 }
 ```
+
+### Friendship Rules (Critical)
+
+| Rule | Result |
+|---|---|
+| **Not mutual** | B is friend of A — does NOT mean A is friend of B |
+| **Not inherited** | B is friend of A, D inherits A — B is NOT friend of D |
+| **Not transitive** | B friend of A, C friend of B — C is NOT friend of A |
+
+> Friendship must always be **explicitly declared** — never automatic.
 
 ---
 
-## 21. Exception Handling
+## 24. Exception Handling
 
-**Exception** = A runtime error that disrupts normal execution (bad input, missing file, network failure, etc.).
+**Exception** = a runtime error that disrupts normal program flow.
 
-**Goal:** Don't crash! Give the user a meaningful message.
+| Error Type | Detected By | Example |
+|---|---|---|
+| Syntax Error | Compiler | Missing `;`, typo |
+| Logical Error | Debugger | Wrong formula, off-by-one |
+| Runtime Error | Exception handling | Division by zero, missing file, bad input |
 
-### try — throw — catch
-
-```cpp
-try {
-    // code that might cause an exception
-    throw value;      // signal the exception
-}
-catch (type variable) {
-    // handle the exception
-}
-```
+**Goal:** Don't crash. Give meaningful message. Program continues normally after handling.
 
 ```cpp
 #include <iostream>
@@ -1104,20 +1376,21 @@ using namespace std;
 
 int divide(int a, int b) {
     if (b == 0) {
-        throw "Division by zero error!";   // throw a message
+        throw "Division by zero!";   // throw — signals exception
     }
     return a / b;
 }
 
 int main() {
     try {
-        cout << divide(10, 2) << endl;    // OK
-        cout << divide(10, 0) << endl;    // throws!
+        cout << divide(10, 2) << endl;   // 5 — OK
+        cout << divide(10, 0) << endl;   // throws!
     }
     catch (const char *msg) {
-        cout << "Exception caught: " << msg << endl;
+        cout << "Exception: " << msg << endl;
     }
 
+    cout << "Program continues normally..." << endl;
     return 0;
 }
 ```
@@ -1127,130 +1400,48 @@ int main() {
 ```cpp
 int main() {
     try {
-        int x;
-        cin >> x;
-        if (x == 0) throw 0;             // throw int
-        if (x < 0) throw "Negative!";    // throw string
-        cout << 100 / x << endl;
+        int choice = 2;
+        if (choice == 1) throw 42;            // throw int
+        if (choice == 2) throw "Error!";      // throw string
+        if (choice == 3) throw 3.14;          // throw double
     }
-    catch (int e) {
-        cout << "Int exception: " << e << endl;
-    }
-    catch (const char *msg) {
-        cout << "String exception: " << msg << endl;
-    }
-    catch (...) {
-        cout << "Unknown exception!" << endl;   // catch-all — MUST be last!
-    }
-
+    catch (int e)          { cout << "Int exception: " << e << endl; }
+    catch (const char *e)  { cout << "String exception: " << e << endl; }
+    catch (double e)       { cout << "Double exception: " << e << endl; }
+    catch (...)            { cout << "Unknown exception!" << endl; }  // MUST be last!
     return 0;
 }
 ```
 
-### Types of Errors
-
-| Type | Detected By | Example |
-|---|---|---|
-| Syntax Error | Compiler | Missing `;`, wrong spelling |
-| Logical Error | Debugger | Wrong formula, off-by-one |
-| Runtime Error | Exception Handling | Division by zero, bad input |
+### Important Rules
+- `catch(...)` — generic catch-all. **Must always be the LAST catch block**
+- Catch child exceptions **before** parent (otherwise parent catches everything)
+- `throw;` (no value) — rethrows current exception to outer catch
+- Throwing from **constructors** is best practice for failed object initialization
+- `return` = for returning results | `throw` = for signaling errors
 
 ---
 
-## 22. Diamond Problem & Multiple Inheritance
-
-### The Diamond Problem
-
-Occurs when class D inherits from B and C, and both B and C inherit from A.
-D gets **two copies** of A → ambiguity!
-
-```
-    A
-   / \
-  B   C
-   \ /
-    D     ← D inherits A TWICE!
-```
-
-```cpp
-class A {
-public:
-    void show() { cout << "A's show()" << endl; }
-};
-
-class B : public A { };
-class C : public A { };
-
-class D : public B, public C { };
-
-int main() {
-    D obj;
-    // obj.show();       // ERROR: ambiguous! Which A::show?
-    obj.B::show();       // OK: explicit call
-    obj.C::show();       // OK: explicit call
-    return 0;
-}
-```
-
-### Solution: Virtual Inheritance
-
-```cpp
-class A {
-public:
-    void show() { cout << "A's show()" << endl; }
-};
-
-class B : virtual public A { };   // virtual!
-class C : virtual public A { };   // virtual!
-class D : public B, public C { };
-
-int main() {
-    D obj;
-    obj.show();    // OK: only ONE copy of A now — no ambiguity!
-    return 0;
-}
-```
-
-### Why Java Doesn't Have Diamond Problem
-
-Java **does not support multiple class inheritance**. A class can only extend ONE class.
-
-Instead, Java provides **Interfaces** which can be multiply implemented:
-
-```java
-// Java
-interface Flyable { void fly(); }
-interface Swimmable { void swim(); }
-class Duck implements Flyable, Swimmable {   // implements both
-    public void fly() { System.out.println("Flying"); }
-    public void swim() { System.out.println("Swimming"); }
-}
-```
-
-> **Which inheritance is NOT supported in Java?** → **Multiple inheritance of classes** (Diamond problem reason). Supported via interfaces instead.
-
----
-
-## 23. Static Keyword in OOP
+## 25. Static Keyword in OOP
 
 ### Static Data Member
-Shared by ALL objects — only ONE copy exists.
+Belongs to the **class**, not any individual object. ONE copy shared by all objects.
 
 ```cpp
 class Student {
 public:
     int id;
     string name;
-    static int count;    // shared by all objects
+    static int count;   // shared across ALL Student objects
 
     Student(int i, string n) {
         id = i;
         name = n;
-        count++;         // count increments for every new student
+        count++;        // increments for every new student
     }
 };
 
-int Student::count = 0;    // define and initialize outside class
+int Student::count = 0;   // MUST define outside class
 
 int main() {
     Student s1(1, "Alice");
@@ -1258,323 +1449,316 @@ int main() {
     Student s3(3, "Charlie");
 
     cout << "Total students: " << Student::count << endl;   // 3
+    cout << "Via object: "     << s1.count << endl;         // 3 (same)
     return 0;
 }
 ```
 
 ### Static Member Function
-Can be called **without any object**.
+Can be called **without creating an object**. No `this` pointer. Can only access static members.
 
 ```cpp
 class MathUtils {
 public:
-    static int square(int x) {
-        return x * x;
-    }
-
-    static int cube(int x) {
-        return x * x * x;
-    }
+    static int square(int x) { return x * x; }
+    static int cube(int x)   { return x * x * x; }
 };
 
 int main() {
     cout << MathUtils::square(5) << endl;   // 25 — no object needed!
-    cout << MathUtils::cube(3) << endl;     // 27
+    cout << MathUtils::cube(3)   << endl;   // 27
     return 0;
 }
 ```
 
 ---
 
-## 24. Virtual Destructor (Critical!)
+## 26. Singleton Design Pattern
 
-**Problem:** Without virtual destructor, only base class destructor is called when deleting via a base pointer → **memory leak!**
+Ensures **only ONE object** of a class is ever created. Global access point.
 
-```cpp
-class Animal {
-public:
-    Animal() { cout << "Animal Constructor" << endl; }
-    ~Animal() { cout << "Animal Destructor" << endl; }    // NOT virtual!
-};
-
-class Dog : public Animal {
-    int *data;
-public:
-    Dog() {
-        data = new int[100];
-        cout << "Dog Constructor" << endl;
-    }
-    ~Dog() {
-        delete[] data;
-        cout << "Dog Destructor" << endl;
-    }
-};
-
-int main() {
-    Animal *ptr = new Dog();
-    delete ptr;
-    // Output: Animal Constructor → Dog Constructor → Animal Destructor
-    // Dog Destructor NEVER called → data[] is LEAKED!
-}
-```
-
-**Fix: Make base destructor virtual**
+**Use cases:** Logger, database connection, config manager, game settings.
 
 ```cpp
-class Animal {
-public:
-    Animal() { cout << "Animal Constructor" << endl; }
-    virtual ~Animal() { cout << "Animal Destructor" << endl; }   // virtual!
-};
-
-class Dog : public Animal {
-    int *data;
-public:
-    Dog() {
-        data = new int[100];
-        cout << "Dog Constructor" << endl;
-    }
-    ~Dog() {
-        delete[] data;
-        cout << "Dog Destructor" << endl;
-    }
-};
-
-int main() {
-    Animal *ptr = new Dog();
-    delete ptr;
-    // Output: Animal Constructor → Dog Constructor → Dog Destructor → Animal Destructor (CORRECT!)
-}
-```
-
----
-
-## 25. Pointers in Inheritance (Upcasting vs Downcasting)
-
-```cpp
-class A { };
-class B : public A { };
-class C : public B { };
-```
-
-| Expression | Valid? | Reason |
-|---|---|---|
-| `A *ptr = new A()` | ✅ | Base → base |
-| `A *ptr = new B()` | ✅ | Upcasting — always safe |
-| `A *ptr = new C()` | ✅ | C IS-A B IS-A A |
-| `B *ptr = new C()` | ✅ | Upcasting |
-| `B *ptr = new A()` | ❌ | Downcasting — not allowed |
-| `C *ptr = new A()` | ❌ | Not allowed |
-
----
-
-## 26. new vs malloc
-
-| Feature | `new` | `malloc` |
-|---|---|---|
-| Type | **Operator** | **Function** |
-| Calls constructor? | **YES** | **NO** |
-| Returns | Correctly typed pointer | `void*` (needs typecast) |
-| On failure | Throws `std::bad_alloc` | Returns `NULL` |
-| Available in | C++ only | C and C++ |
-
-```cpp
-class Student {
-public:
-    int id;
-    Student() {
-        id = 0;
-        cout << "Constructor called!" << endl;
-    }
-};
-
-int main() {
-    Student *s1 = new Student();              // constructor IS called
-    Student *s2 = (Student*) malloc(sizeof(Student));   // constructor NOT called!
-
-    delete s1;     // destructor called
-    free(s2);      // destructor NOT called!
-    return 0;
-}
-```
-
----
-
-## 27. delete vs delete[]
-
-```cpp
-class Box {
-public:
-    Box() { cout << "Constructor" << endl; }
-    ~Box() { cout << "Destructor" << endl; }
-};
-
-int main() {
-    // Single object
-    Box *b = new Box();
-    delete b;          // correct — calls 1 destructor
-
-    // Array of objects
-    Box *arr = new Box[5];
-    delete[] arr;      // correct — calls 5 destructors
-
-    // Wrong: using delete (not delete[]) on array → UNDEFINED BEHAVIOUR
-    // Box *arr2 = new Box[5];
-    // delete arr2;    // WRONG: only 1 destructor called, rest leaked!
-    return 0;
-}
-```
-
----
-
-## 28. Singleton Design Pattern
-
-Ensures **only ONE object** of a class is ever created.
-
-```cpp
-class DatabaseConnection {
+class Logger {
 private:
-    static DatabaseConnection *instance;
+    static Logger *instance;
 
-    DatabaseConnection() {                              // private constructor
-        cout << "DB Connection created!" << endl;
+    Logger() {                               // private constructor
+        cout << "Logger created!" << endl;
     }
 
-    DatabaseConnection(const DatabaseConnection &) = delete;  // no copy
+    Logger(const Logger &) = delete;         // prevent copy
+    Logger& operator=(const Logger &) = delete;
 
 public:
-    static DatabaseConnection *getInstance() {
+    static Logger *getInstance() {
         if (instance == nullptr) {
-            instance = new DatabaseConnection();       // create only once
+            instance = new Logger();         // created only once
         }
-        return instance;
+        return instance;                     // same instance every time
     }
 
-    void query(string sql) {
-        cout << "Executing: " << sql << endl;
+    void log(string msg) {
+        cout << "[LOG] " << msg << endl;
     }
 };
 
-DatabaseConnection *DatabaseConnection::instance = nullptr;
+Logger *Logger::instance = nullptr;
 
 int main() {
-    DatabaseConnection *db1 = DatabaseConnection::getInstance();
-    db1->query("SELECT * FROM users");
+    Logger *log1 = Logger::getInstance();
+    log1->log("App started");
 
-    DatabaseConnection *db2 = DatabaseConnection::getInstance();
-    db2->query("INSERT INTO users VALUES('Alice')");
+    Logger *log2 = Logger::getInstance();
+    log2->log("User logged in");
 
-    cout << (db1 == db2 ? "Same instance!" : "Different!") << endl;   // Same instance!
+    cout << (log1 == log2 ? "Same instance!" : "Different!") << endl;   // Same instance!
     return 0;
 }
 ```
 
 ---
 
-## 29. Friend Class
-
-All functions of one class can access `private`/`protected` members of another.
+## 27. const Keyword
 
 ```cpp
-class ClassA {
-private:
-    int secret = 42;
+// 1. Constant variable
+const int MAX = 100;
+// MAX = 200;   // ERROR: read-only
 
-    friend class ClassB;    // ClassB can access A's private members
-};
+// 2. Three types of const pointers
+int x = 5, y = 10;
 
-class ClassB {
+const int *p1 = &x;    // data constant, pointer can move
+// *p1 = 20;            // ERROR: data is const
+p1 = &y;               // OK: pointer can point elsewhere
+
+int *const p2 = &x;    // pointer constant, data can change
+*p2 = 20;              // OK: data can change
+// p2 = &y;             // ERROR: pointer is const
+
+const int *const p3 = &x;   // both constant
+// *p3 = 20;            // ERROR
+// p3 = &y;             // ERROR
+
+// 3. Const member function — cannot modify any data members
+class Circle {
+    double radius;
 public:
-    void revealSecret(ClassA a) {
-        cout << "Secret: " << a.secret << endl;   // OK!
+    Circle(double r) { radius = r; }
+    double getArea() const {         // const function
+        // radius = 5;              // ERROR: cannot modify in const function
+        return 3.14159 * radius * radius;
+    }
+};
+```
+
+---
+
+## 28. final & enum Keywords
+
+### final (C++11)
+```cpp
+// 1. Prevent method overriding
+class Animal {
+public:
+    virtual void sound() final {    // no class can override this
+        cout << "Animal sound" << endl;
     }
 };
 
+// 2. Prevent class from being inherited
+class Singleton final {             // no class can inherit from Singleton
+};
+```
+
+### enum
+```cpp
+enum Color { RED, GREEN, BLUE };          // RED=0, GREEN=1, BLUE=2
+enum Week  { Mon=1, Tue, Wed, Thu, Fri }; // Mon=1, Tue=2 ...
+
+Color c = GREEN;
+cout << c << endl;   // 1
+
+Week today = Wed;
+cout << today << endl;   // 3
+
+// Scoped enum (C++11) — avoids name conflicts
+enum class Direction { NORTH, SOUTH, EAST, WEST };
+Direction d = Direction::NORTH;   // must use class name
+```
+
+---
+
+## 29. Struct vs Class
+
+| Feature | Struct | Class |
+|---|---|---|
+| Default access specifier | `public` | `private` |
+| Default inheritance | `public` | `private` |
+| Can have member functions | Yes (in C++) | Yes |
+| Can inherit | Yes (in C++) | Yes |
+| Typical use | Simple data holders (POD) | Full OOP with encapsulation |
+
+```cpp
+// Struct — use for plain data grouping
+struct Point {
+    int x;     // public by default
+    int y;
+};
+
+// Class — use for OOP with encapsulation
+class BankAccount {
+private:
+    double balance;    // private by default
+public:
+    void deposit(double amount) { balance += amount; }
+    double getBalance() { return balance; }
+};
+```
+
+---
+
+## 30. References vs Pointers
+
+| Feature | Pointer | Reference |
+|---|---|---|
+| Can be null | Yes (`int* p = nullptr`) | **No — cannot be null** |
+| Can be reassigned | Yes — can point to different variable | **No — bound forever to first variable** |
+| Dereferencing | Needs `*` operator | **Automatic — no extra operator** |
+| Arithmetic | Yes (`p++`, `p+5`) | No arithmetic |
+| Memory | Has own address | Alias — same address as original |
+
+```cpp
+int x = 10, y = 20;
+
+// Reference
+int &r = x;           // r is an alias for x
+r = y;                // does NOT rebind r — assigns value of y TO x!
+cout << x << endl;    // 20 (x was changed, not r)
+// int &r2;           // ERROR: reference must be initialized
+// int &r3 = nullptr; // ERROR: reference cannot be null
+
+// Pointer
+int *p = &x;
+p = &y;         // OK: pointer can switch to point at y
+p = nullptr;    // OK: pointer can be null
+```
+
+---
+
+## 31. Templates (Generic Programming)
+
+Write code that works with **any data type**. Avoids code duplication.
+
+```cpp
+// Function template
+template <typename T>
+T add(T a, T b) {
+    return a + b;
+}
+
 int main() {
-    ClassA a;
-    ClassB b;
-    b.revealSecret(a);    // Output: Secret: 42
+    cout << add(3, 4) << endl;         // int: 7
+    cout << add(3.5, 1.5) << endl;     // double: 5.0
+    cout << add(string("Hi "), string("World")) << endl;  // string: Hi World
     return 0;
 }
 ```
 
-**Friendship Rules:**
-- Not mutual: A friend of B ≠ B friend of A
-- Not inherited: B friend of A, C inherits B → C NOT friend of A
-- Not transitive: A friend of B, B friend of C → A NOT friend of C
+```cpp
+// Class template
+template <typename T>
+class Stack {
+    T arr[100];
+    int top;
+public:
+    Stack() { top = -1; }
+
+    void push(T val) { arr[++top] = val; }
+    T pop()          { return arr[top--]; }
+    T peek()         { return arr[top]; }
+    bool isEmpty()   { return top == -1; }
+};
+
+int main() {
+    Stack<int>    intStack;
+    Stack<string> strStack;
+
+    intStack.push(10);
+    intStack.push(20);
+    cout << intStack.pop() << endl;   // 20
+
+    strStack.push("Hello");
+    strStack.push("World");
+    cout << strStack.pop() << endl;   // World
+    return 0;
+}
+```
 
 ---
 
-## 30. MCQ Answer Key
+## 32. Smart Pointers (C++11)
 
-### Set 1
-| Q | Answer |
-|---|---|
-| 1 | b) Encapsulation |
-| 2 | a) Struct=public default, Class=private default |
-| 3 | a) Concept of allowing overriding of functions |
-| 4 | c) Inheritance |
-| 5 | c) `int func(float); float func(int,int,char)` |
-| 6 | c) A,B→C |
-| 7 | b) Shows only required things to outer world |
-| 8 | d) Both procedural and object oriented |
-| 9 | b) Subdividing program into small independent parts |
-| 10 | d) Polymorphism (missing) |
+Automatically manage memory — no need to manually call `delete`.
 
-### Set 2
-| Q | Answer |
-|---|---|
-| 1 | c) Singleton class |
-| 2 | a) Friend constructor (doesn't exist!) |
-| 3 | b) Derived class pointer CANNOT point to base object |
-| 4 | b) Friend function (NOT a member) |
-| 5 | b) Member functions |
-| 6 | c) Object |
-| 7 | d) All of the mentioned |
-| 8 | b) Composition |
-| 9 | b) 2 types |
-| 10 | d) Inheritance AND Virtual functions |
-| 11 | c) Using Templates |
-| 12 | c) class |
-| 13 | c) Dynamic loading |
-| 14 | c) Ad-hoc polymorphism |
-| 15 | b) Bottom-up |
+```cpp
+#include <memory>
 
-### Set 3
-| Q | Answer |
-|---|---|
-| 1 | b) `<<` |
-| 2 | c) Constructors (cannot be virtual) |
-| 3 | a) Virtual functions |
-| 4 | d) Both static and dynamic type checking |
-| 5 | d) Reduced both testing and maintenance |
-| 6 | d) All of the mentioned |
-| 7 | d) Neither I nor II |
-| 8 | c) Distributive (not a type) |
-| 9 | d) Neither constructor nor destructor |
-| 10 | a) I only |
-| 11 | a) Private |
-| 12 | d) All of the mentioned |
-| 13 | b) Structures can have member functions |
-| 14 | d) By declaring a pure virtual function |
-| 15 | b) Object is instance of its class |
+// unique_ptr: exclusive ownership — only ONE pointer can own the object
+unique_ptr<int> p1 = make_unique<int>(42);
+cout << *p1 << endl;   // 42
+// unique_ptr<int> p2 = p1;    // ERROR: cannot copy
+unique_ptr<int> p2 = move(p1); // OK: transfer ownership; p1 is now null
 
-### Set 4
-| Q | Answer |
-|---|---|
-| 1 | c) new calls constructor; malloc does not |
-| 2 | a) Avoid multiple copies of base in derived |
-| 3 | c) delete=single; delete[]=array |
-| 4 | b) Constructor x5, Destructor x1 (UB — wrong delete) |
-| 5 | a) Constructor x5, Destructor x5 (correct delete[]) |
-| 6 | a) Constructing Base → Constructing Derived → Destructing Base |
-| 7 | b) Constructing Base → Constructing Derived → Destructing Derived → Destructing Base |
-| 8 | b) `int **arr = new int*[10]` |
-| 9 | d) i, ii and iii — all correct |
-| 10 | c) Compile-time error (private constructor) |
-| 11 | d) Compiled and executed successfully (delete NULL = safe) |
-| 12 | a) Undefined behaviour (double delete) |
+// shared_ptr: shared ownership — multiple pointers, ref count tracks owners
+shared_ptr<int> sp1 = make_shared<int>(42);
+shared_ptr<int> sp2 = sp1;     // both own it
+cout << sp1.use_count() << endl;  // 2
+sp1.reset();                    // sp1 gives up ownership
+cout << sp2.use_count() << endl;  // 1 — sp2 still owns it
+
+// weak_ptr: non-owning reference — does NOT increase ref count
+weak_ptr<int> wp = sp2;
+cout << sp2.use_count() << endl;  // still 1 — weak_ptr doesnt count
+if (auto tmp = wp.lock()) {     // convert to shared_ptr to use safely
+    cout << *tmp << endl;       // 42
+}
+```
+
+| | `unique_ptr` | `shared_ptr` | `weak_ptr` |
+|---|---|---|---|
+| Owners | One | Many | Zero (non-owning) |
+| Ref count | No | Yes | No |
+| Copyable | No (move only) | Yes | Yes |
+| Use for | Single owner | Multiple owners | Break circular refs |
 
 ---
 
-*C++ OOP Complete Notes — All concepts covered with proper code examples*
+## 33. Scope Resolution Operator `::` — 5 Uses
+
+```cpp
+// 1. Define function outside class
+class MyClass { void show(); };
+void MyClass::show() { cout << "Hello"; }
+
+// 2. Access global variable hidden by local
+int x = 10;
+void fun() {
+    int x = 20;
+    cout << x;    // 20 — local
+    cout << ::x;  // 10 — global
+}
+
+// 3. Access static members
+cout << Student::count;
+
+// 4. Resolve ambiguity in multiple inheritance
+obj.A::show();   obj.B::show();
+
+// 5. Access nested class
+Outer::Inner innerObj;
+```
+
+---
