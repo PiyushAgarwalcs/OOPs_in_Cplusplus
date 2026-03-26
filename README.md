@@ -1016,6 +1016,7 @@ int main() {
     return 0;
 }
 ```
+<img width="300" height="500" alt="image" src="https://github.com/user-attachments/assets/f62cd924-4c28-4b35-b234-c3dfea5938f2" />
 
 ---
 
